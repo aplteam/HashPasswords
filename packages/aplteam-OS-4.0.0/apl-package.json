@@ -20,7 +20,7 @@
   project_url: "https://github.com/aplteam/OS",
   source: "APLSource/OS.aplc",
   tags: "os-tools",
-  uri: "http://localhost:444/",
+  uri: "https://tatin.dev/",
   userCommandScript: "",
   version: "4.0.0+67",
 }

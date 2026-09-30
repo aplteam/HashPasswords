@@ -20,7 +20,7 @@
   project_url: "https://github.com/aplteam/APLTreeUtils2",
   source: "APLSource/APLTreeUtils2.aplc",
   tags: "tools,utilities",
-  uri: "http://localhost:444/",
+  uri: "https://tatin.dev/",
   userCommandScript: "",
   version: "1.4.1+79",
 }
