@@ -1,0 +1,14 @@
+ R←Test_Misc_009(stopFlag batchFlag);⎕TRAP
+⍝ Compare the hashes of an empty password and of passwords with non-ASCII characters with known ones
+ ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+⍝ The expected values were computed with `sha256sum` from the UTF-8 encoded text
+ →T.GoToTidyUp'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'≢##.HashPasswords.Hash''
+ →T.GoToTidyUp'5b8d412662c61f4fe5a596b5b3b1be19f55ba5519fb9afa088553e61dd7b645f'≢##.HashPasswords.Hash ⎕UCS 228 246 252 8364 9077    ⍝ Umlauts, Euro sign, ⍵
+ →T.GoToTidyUp'f0443a342c5ef54783a111b51ba56c938e474c32324d90c3a60c9c8e3a37e2d9'≢##.HashPasswords.Hash ⎕UCS 128512                    ⍝ An emoji: 4 bytes in UTF-8
+
+ R←T._OK
+
+∆TidyUp:
+ ##.HashPasswords.Dispose

@@ -1,0 +1,30 @@
+ R←Test_Misc_008(stopFlag batchFlag);⎕TRAP;messages;i;qdmx
+⍝ Hash signals "Conga DLL not found" on every call when the folder holds no Conga library (Linux and macOS only)
+ ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     R←T._LinuxOrMacOnly ⋄ →0
+ :EndIf
+
+ ##.HashPasswords.Dispose
+ ##.HashPasswords.PathToCongaDLLs←##.CiderConfig.HOME,'/APLSource/'      ⍝ Exists, but there is no library in it
+
+ messages←''
+ :For i :In ⍳2                                        ⍝ Twice: a failed call must not leave `SHA256` behind
+     :Trap 11
+         {}##.HashPasswords.Hash'aplteam-api-key'
+         messages,←⊂'No error'
+     :Else
+         qdmx←⎕DMX
+         messages,←⊂qdmx.EM
+     :EndTrap
+ :EndFor
+ →T.GoToTidyUp messages≢2⍴⊂'Conga DLL not found'
+ →T.GoToTidyUp 0≠##.HashPasswords.⎕NC'SHA256'
+
+ R←T._OK
+
+∆TidyUp:
+ ##.HashPasswords.Dispose
+ ##.HashPasswords.PathToCongaDLLs←''

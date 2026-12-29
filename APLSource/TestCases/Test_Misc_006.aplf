@@ -1,5 +1,5 @@
  R←Test_Misc_006(stopFlag batchFlag);⎕TRAP;version;outer;inner
-⍝ Exercise `Version`: first the real one, then all three branches in namespaces built for the purpose
+⍝ Exercise Version: first the real one, then all three branches in namespaces built for the purpose
  ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,0 +1,8 @@
+ (success log)←RunTestsInBatchMode;rc;T
+⍝ Runs all tests with the batch flag on and the debug flag off, without asking any questions.\\
+⍝ Returns a two-item vector:\\
+⍝ [1] Boolean with 1 indicating success and 0 failure\\
+⍝ [2] A vector of character vectors with the messages
+ T←⎕NEW Tester2 ⎕THIS
+ (rc log)←T.RunBatchTests 0
+ success←rc=0

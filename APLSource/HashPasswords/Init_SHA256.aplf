@@ -1,4 +1,4 @@
- {r}←{force}Init_SHA256 dummy;extn;⎕USING;filename;path;OS
+ {r}←{force}Init_SHA256 dummy;⎕USING;filename;filenames;path;OS
 ⍝ Makes the necessary preparations for hashing a password.\\
 ⍝ Once initialized, the function does not run its code again, except when a 1 is passed as `⍺`.\\
 ⍝ The right argument is ignored; pass `⍬`.\\
@@ -10,19 +10,20 @@
  :OrIf force
      OS←APLTreeUtils2.GetOperatingSystem ⍬
      :If 'Win'≡OS
-         :If 1=1⊃2250⌶0     ⍝ .NET rather than .NET Framework?
+         :If IsDotNetCore
              ⎕USING←',System.Security.Cryptography.Algorithms'
          :Else              ⍝ .NET Framework
              ⎕USING←',System.Security.Cryptography.Algorithms.dll'
          :EndIf
          SHA256←⎕NEW System.Security.Cryptography.SHA256Managed
      :Else
-         'SHA256'⎕NS''
          :If 0=≢path←PathToCongaDLLs
              path←(2 ⎕NQ #'GetEnvironment' 'Dyalog'),'/lib/'
          :EndIf
-         filename←⊃FilesAndDirs.ListFiles path,'libconga??ssl',((1+Is64Bit)⊃'32' '64'),'.',(1+'Mac'≡OS)⊃'so' 'dylib'
-         'Conga DLL not found'Assert 0<≢filename
+         filenames←FilesAndDirs.ListFiles2(FilesAndDirs.AddTrailingSep path),'libconga??ssl',((1+Is64Bit)⊃'32' '64'),'.',(1+'Mac'≡OS)⊃'so' 'dylib'
+         'Conga DLL not found'Assert 0<≢filenames     ⍝ Test the list: `⊃` of an empty one is a blank, not empty
+         filename←⊃filenames
+         'SHA256'⎕NS''                                ⍝ Only now: its existence means "initialized"
          'Init'SHA256.⎕NA filename,'|nettle_sha256_init >I1[112]'
          'Update'SHA256.⎕NA filename,'|nettle_sha256_update =I1[112] U8 <T1[]'
          'Digest'SHA256.⎕NA filename,'|nettle_sha256_digest =I1[112] U8 >U1[32]'

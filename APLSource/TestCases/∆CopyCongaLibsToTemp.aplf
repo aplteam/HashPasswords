@@ -1,0 +1,6 @@
+ folder←∆CopyCongaLibsToTemp;source
+⍝ Copies the Conga libraries of the running Dyalog installation into a new folder in the temp directory.\\
+⍝ Returns the name of that folder without a trailing slash; the caller must delete it.
+ source←(2 ⎕NQ #'GetEnvironment' 'Dyalog'),'/lib/libconga??ssl*'
+ folder←FilesAndDirs.GetTempSubDir'HashPasswords'
+ {}folder(⎕NCOPY⍠'Wildcard' 1)source

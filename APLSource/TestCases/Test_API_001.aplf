@@ -1,5 +1,5 @@
  R←Test_API_001(stopFlag batchFlag);⎕TRAP;result
-⍝ Exercise the API covers `Init_SHA256` (monadic and dyadic) and `Dispose`
+⍝ Exercise the API covers Init_SHA256 (monadic and dyadic) and Dispose
  ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,0 +1,22 @@
+ R←Test_Misc_010(stopFlag batchFlag);⎕TRAP;folder;hash
+⍝ The folder set in PathToCongaDLLs does not need a trailing slash (Linux and macOS only)
+ ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     R←T._LinuxOrMacOnly ⋄ →0
+ :EndIf
+
+ ##.HashPasswords.Dispose
+ folder←∆CopyCongaLibsToTemp
+ ##.HashPasswords.PathToCongaDLLs←folder              ⍝ No trailing slash
+
+ hash←##.HashPasswords.Hash'aplteam-api-key'
+ →T.GoToTidyUp hash≢'7b15602836c9f4e75fc886bea989973e634ca62771800fdfe1722d1c995000cf'
+
+ R←T._OK
+
+∆TidyUp:
+ ##.HashPasswords.Dispose
+ ##.HashPasswords.PathToCongaDLLs←''
+ {}FilesAndDirs.RmDirByForce folder

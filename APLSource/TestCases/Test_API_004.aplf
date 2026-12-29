@@ -1,5 +1,5 @@
  R←Test_API_004(stopFlag batchFlag);⎕TRAP;public;covers
-⍝ `Public` must name existing functions, and exactly those that have an API cover
+⍝ Public must name existing functions, and exactly those that have an API cover
  ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

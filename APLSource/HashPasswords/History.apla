@@ -1,4 +1,12 @@
 (
+ '* 2.0.2 ⋄ 2026-12-29'
+ '  * Bug fix: on Linux and macOS, a missing Conga library was not reported as "Conga DLL not found" but caused an obscure error later'
+ '  * When the folder that should contain the Conga library does not exist, error 22 is now signalled rather than 11'
+ '  * Packages updated; the deprecated function `FilesAndDirs.ListFiles` is not used anymore'
+ '  * The path in `PathToCongaDLLs` does not need to end with a slash anymore'
+ '  * Documentation: the claim that a salt makes a short password secure was wrong and has been removed; the limitations of SHA-256 for passwords are now explained'
+ '  * The README is now about the project only; how to use the package is explained in its ADOC documentation'
+ '  * Tests added, among them `RunTestsInBatchMode` for running them without any questions'
  '* 2.0.1 ⋄ 2026-09-10'
  '  * Security fix: `CreateSalt` seeded the random number generator from the time, allowing only about a thousand different salts; it now uses the operating system''s random number generator'
  '  * Bug fix: calling `Init_SHA256` via the API caused a VALUE ERROR; it now returns a shy 1'

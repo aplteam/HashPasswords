@@ -1,2 +1,2 @@
  r←∆TestResultPath
- r←##.TatinVars.HOME,'/TestResults/'
+ r←##.CiderConfig.HOME,'/TestResults/'

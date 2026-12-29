@@ -1,5 +1,5 @@
  R←Test_Misc_007(stopFlag batchFlag);⎕TRAP;bits
-⍝ Exercise `Is64Bit`
+⍝ Exercise Is64Bit
  ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
