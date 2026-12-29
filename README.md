@@ -4,9 +4,7 @@ Salting and hashing passwords in Dyalog APL on Windows, Linux and macOS.
 
 ## Overview
 
-`HashPasswords` creates random salts and computes SHA-256 hashes, so that an application can store passwords without ever keeping them in clear text.
-
-**Note:** a single SHA-256 is fast to compute, so it does not protect short or common passwords well. The section "Limitations" in the [documentation](#documentation) has the details.
+`HashPasswords` lets an application store passwords without ever keeping them in clear text. It uses PBKDF2 with a random salt for every password. It also computes SHA-256 hashes, for example of API keys.
 
 ## Installation
 
@@ -25,11 +23,10 @@ To add it to a project, install it into the folder that holds the project's pack
 ## A quick example
 
 ```apl
-      salt←H.CreateSalt 16
-      hash←H.Hash salt,'MySecretPassword'
-      hash≡H.Hash salt,'MySecretPassword'
+      stored←H.HashPassword 'MySecretPassword'
+      'MySecretPassword' H.VerifyPassword stored
 1
-      hash≡H.Hash salt,'mysecretpassword'
+      'mysecretpassword' H.VerifyPassword stored
 0
 ```
 
@@ -41,7 +38,7 @@ The documentation comes with the package. Once it is loaded, this displays it in
       ]ADOC H
 ```
 
-It covers the requirements, all functions, salting, the limitations and the Conga libraries needed on Linux and macOS. Without Dyalog you can read its [source](APLSource/HashPasswords/ADOC_Doc.apla) here on GitHub.
+It covers the requirements, all functions, how to replace older hashes, the limitations and the Conga libraries needed on Linux and macOS. Without Dyalog you can read its [source](APLSource/HashPasswords/ADOC_Doc.apla) here on GitHub.
 
 ## Development
 

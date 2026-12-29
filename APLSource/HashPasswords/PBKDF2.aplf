@@ -1,0 +1,13 @@
+ key←PBKDF2(password salt iterations);context;rc
+⍝ Returns the 32 bytes PBKDF2 with HMAC-SHA-256 derives from `password` and `salt`.\\
+⍝ `password` and `salt` are vectors of bytes, given as integers from 0 to 255, and so is the result.
+ :If 0=⎕NC'KDF'
+     AssociatePBKDF2
+ :EndIf
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     (rc key)←KDF.DeriveKey 177 password(≢password)salt(≢salt)iterations 32 32 0     ⍝ 177 is BCRYPT_HMAC_SHA256_ALG_HANDLE
+     ('BCryptDeriveKeyPBKDF2 failed with ',⍕rc)Assert 0=rc
+ :Else
+     context←KDF.SetKey 1024(≢password)password                                      ⍝ More than the 336 bytes nettle needs
+     (context key)←KDF.DeriveKey context KDF.Update KDF.Digest 32 iterations(≢salt)salt 32 32
+ :EndIf

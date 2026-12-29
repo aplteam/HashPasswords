@@ -1,0 +1,20 @@
+ AssociatePBKDF2;filename;handle;library;ns
+⍝ Creates the namespace `KDF` with the external functions needed for PBKDF2.\\
+⍝ On Windows that is a function of the operating system (Windows 10 or later), otherwise functions of the Conga library.
+ ns←⎕NS''
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     'DeriveKey'ns.⎕NA'U4 bcrypt|BCryptDeriveKeyPBKDF2 P <U1[] U4 <U1[] U4 U8 >U1[] U4 U4'
+ :Else
+     filename←FindCongaLibrary
+     'SetKey'ns.⎕NA filename,'|nettle_hmac_sha256_set_key >I1[1024] P <U1[]'
+     'DeriveKey'ns.⎕NA filename,'|nettle_pbkdf2 =I1[1024] P P P U4 P <U1[] P >U1[]'
+⍝ `nettle_pbkdf2` needs the addresses of two other functions of the library:
+     library←(1+'Mac'≡APLTreeUtils2.GetOperatingSystem ⍬)⊃'libdl.so.2' '/usr/lib/libc.dylib'
+     'Open'ns.⎕NA'P ',library,'|dlopen <0T1[] I4'
+     'Address'ns.⎕NA'P ',library,'|dlsym P <0T1[]'
+     handle←ns.Open filename 2                    ⍝ 2 is RTLD_NOW
+     ns.Update←ns.Address handle'nettle_hmac_sha256_update'
+     ns.Digest←ns.Address handle'nettle_hmac_sha256_digest'
+     'Conga DLL does not offer the functions needed'Assert~0∊ns.(Update Digest)
+ :EndIf
+ KDF←ns                                           ⍝ Only now: its existence means "initialized"

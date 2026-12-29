@@ -1,0 +1,20 @@
+ R←Test_Misc_012(stopFlag batchFlag);⎕TRAP;stored1;stored2
+⍝ HashPassword uses a new salt every time, and VerifyPassword accepts only the right password
+ ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ stored1←1000 ##.HashPasswords.HashPassword'MySecretPassword'
+ stored2←1000 ##.HashPasswords.HashPassword'MySecretPassword'
+ →T.GoToTidyUp stored1≡stored2
+ →T.GoToTidyUp 1≢'MySecretPassword'##.HashPasswords.VerifyPassword stored1
+ →T.GoToTidyUp 1≢'MySecretPassword'##.HashPasswords.VerifyPassword stored2
+ →T.GoToTidyUp 0≢'MySecretPassword '##.HashPasswords.VerifyPassword stored1
+ →T.GoToTidyUp 0≢''##.HashPasswords.VerifyPassword stored1
+
+ stored1←1000 ##.HashPasswords.HashPassword'x'                      ⍝ A scalar
+ →T.GoToTidyUp 1≢(,'x')##.HashPasswords.VerifyPassword stored1
+
+ R←T._OK
+
+∆TidyUp:
+ ##.HashPasswords.Dispose

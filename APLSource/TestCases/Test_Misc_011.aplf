@@ -1,0 +1,20 @@
+ R←Test_Misc_011(stopFlag batchFlag);⎕TRAP;bytes;expected;stored
+⍝ Compare the results of PBKDF2 and VerifyPassword with known ones, computed with Python
+ ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ bytes←⎕UCS¨'password' 'salt'
+ expected←'120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b'
+ →T.GoToTidyUp expected≢,##.HashPasswords.Hex ##.HashPasswords.PBKDF2 bytes,1
+ expected←'c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a'
+ →T.GoToTidyUp expected≢,##.HashPasswords.Hex ##.HashPasswords.PBKDF2 bytes,4096
+
+ stored←'pbkdf2-sha256$1000$0123456789abcdefABCDEF$'
+ →T.GoToTidyUp 1≢'MySecretPassword'##.HashPasswords.VerifyPassword stored,'1e56df474ea6532e6f030c658c392803968f580f9c119977303149ae1c05b889'
+ →T.GoToTidyUp 1≢(⎕UCS 228 246 252 8364 9077)##.HashPasswords.VerifyPassword stored,'0045f7ca96f317d5c422a4350d463e205f6a2eb880df26423e2bd7d25383d126'    ⍝ Umlauts, Euro sign, ⍵
+ →T.GoToTidyUp 1≢''##.HashPasswords.VerifyPassword stored,'df6801b1bb0ce0fc8cce676aa957ff70b5655182b62052e0e76fa307af334b09'
+
+ R←T._OK
+
+∆TidyUp:
+ ##.HashPasswords.Dispose

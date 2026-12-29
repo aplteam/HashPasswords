@@ -1,0 +1,7 @@
+ IsValidIterations←{
+⍝ Returns 1 when `⍵` can be used as the number of iterations: an integer scalar from 1 to 2147483647.
+     0≠≡⍵:0
+     ~2|⎕DR ⍵:0            ⍝ Not a number
+     ⍵≠⌊⍵:0
+     (1≤⍵)∧⍵≤2147483647
+ }

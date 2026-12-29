@@ -1,4 +1,7 @@
 (
+ '* 2.1.0 ⋄ 2026-12-29'
+ '  * New functions `HashPassword` and `VerifyPassword` for storing and checking passwords. They use PBKDF2, which is slow on purpose, with a random salt'
+ '  * `Hash` is not recommended for passwords anymore; the documentation explains how to replace existing hashes'
  '* 2.0.2 ⋄ 2026-12-29'
  '  * Bug fix: on Linux and macOS, a missing Conga library was not reported as "Conga DLL not found" but caused an obscure error later'
  '  * When the folder that should contain the Conga library does not exist, error 22 is now signalled rather than 11'

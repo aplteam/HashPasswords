@@ -1,0 +1,9 @@
+ r←(fn ∆ErrorOf)arg;qdmx
+⍝ Returns the message of the DOMAIN ERROR `fn arg` signals, or 'No error'.
+ :Trap 11
+     {}fn arg
+     r←'No error'
+ :Else
+     qdmx←⎕DMX
+     r←qdmx.EM
+ :EndTrap

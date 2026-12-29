@@ -1,0 +1,10 @@
+ filename←FindCongaLibrary;extension;filenames;path
+⍝ Returns the full name of the Conga library to be used on Linux and macOS.\\
+⍝ Looks into the folder `PathToCongaDLLs` or, when that is empty, into `lib/` of the running Dyalog installation.
+ :If 0=≢path←PathToCongaDLLs
+     path←(2 ⎕NQ #'GetEnvironment' 'Dyalog'),'/lib/'
+ :EndIf
+ extension←(1+'Mac'≡APLTreeUtils2.GetOperatingSystem ⍬)⊃'so' 'dylib'
+ filenames←FilesAndDirs.ListFiles2(FilesAndDirs.AddTrailingSep path),'libconga??ssl',((1+Is64Bit)⊃'32' '64'),'.',extension
+ 'Conga DLL not found'Assert 0<≢filenames     ⍝ Test the list: `⊃` of an empty one is a blank, not empty
+ filename←⊃filenames

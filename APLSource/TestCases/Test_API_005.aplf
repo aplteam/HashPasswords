@@ -1,0 +1,20 @@
+ R←Test_API_005(stopFlag batchFlag);⎕TRAP;stored
+⍝ Exercise the API covers HashPassword (monadic and dyadic) and VerifyPassword
+ ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ ##.HashPasswords.Dispose
+
+ stored←##.HashPasswords.API.HashPassword'MySecretPassword'
+ →T.GoToTidyUp~∨/'$600000$'⍷stored
+ →T.GoToTidyUp 1≢'MySecretPassword'##.HashPasswords.API.VerifyPassword stored
+ →T.GoToTidyUp 0≢'mysecretpassword'##.HashPasswords.API.VerifyPassword stored
+
+ stored←1000 ##.HashPasswords.API.HashPassword'MySecretPassword'
+ →T.GoToTidyUp~∨/'$1000$'⍷stored
+ →T.GoToTidyUp 1≢'MySecretPassword'##.HashPasswords.API.VerifyPassword stored
+
+ R←T._OK
+
+∆TidyUp:
+ ##.HashPasswords.Dispose

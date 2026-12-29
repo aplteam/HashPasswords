@@ -1,0 +1,5 @@
+ bytes←ToUTF8 text
+⍝ Returns the UTF-8 encoding of `text` (a character scalar or vector) as a vector of integers from 0 to 255.
+ 'The password must be a character vector'Assert APLTreeUtils2.IsChar text
+ 'The password must be a character vector'Assert 1≥≢⍴text
+ bytes←'UTF-8'⎕UCS,text

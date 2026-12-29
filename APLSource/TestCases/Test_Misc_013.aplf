@@ -1,0 +1,32 @@
+ R←Test_Misc_013(stopFlag batchFlag);⎕TRAP;hash;invalid;msg;msgs
+⍝ HashPassword and VerifyPassword signal an error for invalid arguments and for damaged stored hashes
+ ⎕TRAP←(999 'C' '∘∘∘ ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ hash←64⍴'0123456789abcdef'
+ invalid←⊂''
+ invalid,←⊂'MySecretPassword'
+ invalid,←⊂1 2 3
+ invalid,←⊂'md5$1000$salt$',hash
+ invalid,←⊂'pbkdf2-sha256$$salt$',hash
+ invalid,←⊂'pbkdf2-sha256$abc$salt$',hash
+ invalid,←⊂'pbkdf2-sha256$0$salt$',hash
+ invalid,←⊂'pbkdf2-sha256$1.5$salt$',hash
+ invalid,←⊂'pbkdf2-sha256$1000$salt$',¯1↓hash
+ invalid,←⊂'pbkdf2-sha256$1000$salt$',(¯1↓hash),'X'
+ msg←'The right argument was not created by "HashPassword"'
+ msgs←('x'∘(##.HashPasswords.VerifyPassword)∆ErrorOf)¨invalid
+ →T.GoToTidyUp~∧/msgs≡¨⊂msg
+
+ msg←'The number of iterations must be an integer between 1 and 2147483647'
+ msgs←{(⍵∘(##.HashPasswords.HashPassword)∆ErrorOf)'x'}¨0 ¯1 1.5 2147483648 '9'(1 2)
+ →T.GoToTidyUp~∧/msgs≡¨⊂msg
+
+ msg←'The password must be a character vector'
+ msgs←(1∘(##.HashPasswords.HashPassword)∆ErrorOf)¨(1 2 3)(2 2⍴'abcd')('ab' 'cd')
+ →T.GoToTidyUp~∧/msgs≡¨⊂msg
+
+ R←T._OK
+
+∆TidyUp:
+ ##.HashPasswords.Dispose
