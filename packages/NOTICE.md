@@ -24,7 +24,7 @@ out of or in connection with the software or the use or other dealings in the
 software.
 ```
 
-## aplteam-FilesAndDirs-7.1.1
+## aplteam-FilesAndDirs-8.1.0
 
 ```
 MIT License                                                                      
@@ -51,12 +51,12 @@ furnished to do so, subject to the following conditions:
                                                                                  
 ```
 
-## aplteam-OS-4.0.0
+## aplteam-OS-4.1.0
 
 ```
 MIT License
 
-Copyright (c) 2018 APL Team Ltd
+Copyright (c) Kai Jaeger
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

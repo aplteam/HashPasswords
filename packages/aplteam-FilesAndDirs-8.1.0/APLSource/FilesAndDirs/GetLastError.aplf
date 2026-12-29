@@ -1,0 +1,9 @@
+ r←GetLastError;∆GetLastError
+⍝ Returns the error code of the last Windows API call made by this process.\\
+⍝ Linux and Mac OS have no such call that APL could reach in a useful way, so there the result is `⍬`.
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     '∆GetLastError'⎕NA'I4 kernel32.C32|GetLastError'
+     r←∆GetLastError
+ :Else
+     r←⍬
+ :EndIf

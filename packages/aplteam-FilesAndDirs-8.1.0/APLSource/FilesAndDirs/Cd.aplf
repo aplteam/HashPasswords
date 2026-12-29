@@ -1,0 +1,34 @@
+ r←Cd path;rc;∆GetCurrentDirectory;∆SetCurrentDirectory;∆chdir
+⍝ Reports and/or changes the current directory.
+⍝ The method changes the current directory to what is passed as the right argument.\\
+⍝ It returns the former current directory as a result.\\
+⍝ Because an empty right argument has no effect, `Cd ''` effectively reports the
+⍝ current directory. See also [`PWD`](#) (Print Work Directory).\\
+⍝ Signals error 22 when the current directory cannot be changed to `path`, for example because it does not exist.\\
+⍝ On Linux and Mac OS the current directory can be deleted. `Cd` still changes it then, and returns `''`.
+ path←NormalizePath path~'"'
+ :Select APLTreeUtils2.GetOperatingSystem ⍬
+ :Case 'Win'
+     '∆GetCurrentDirectory'⎕NA'I4 KERNEL32.C32|GetCurrentDirectory* I4 >T[]'
+     '∆SetCurrentDirectory'⎕NA'I4 KERNEL32.C32|SetCurrentDirectory* <0T'
+     :If 0=⊃rc←∆GetCurrentDirectory 1024 1024
+         ('Could not get the current directory; rc=',⍕GetLastError)⎕SIGNAL 11
+     :EndIf
+     r←NormalizePath⊃↑/rc
+     :If 0≠≢path
+         path,←(CurrentSep≠¯1↑path)/CurrentSep
+         :If ~∆SetCurrentDirectory⊂path
+             ('Could not change the current directory to "',path,'"; rc=',⍕GetLastError)⎕SIGNAL 22
+         :EndIf
+     :EndIf
+ :CaseList 'Lin' 'Mac'
+     r←CurrentDirIfAny
+     :If 0≠≢path
+         '∆chdir'⎕NA'I ',OS.GetSharedLib,'| chdir <0T1[]'
+         :If 0≠∆chdir⊂path
+             ('Could not change the current directory to "',path,'"')⎕SIGNAL 22
+         :EndIf
+     :EndIf
+ :Else
+     'This operating system is not supported'⎕SIGNAL 11
+ :EndSelect

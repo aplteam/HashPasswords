@@ -1,0 +1,13 @@
+ gone←WaitForRemoval path;polls;interval;i
+⍝ Returns 1 as soon as `path` does not exist anymore, and 0 when it still exists after about half a second.\\
+⍝ On Windows a directory that `rmdir` has removed can linger as "delete pending" until the last handle on it
+⍝ is closed; calling `rmdir` again would not speed that up.
+ polls←10
+ interval←0.05
+ gone←~⎕NEXISTS path
+ i←0
+ :While ~gone
+ :AndIf polls>i←i+1
+     ⎕DL interval
+     gone←~⎕NEXISTS path
+ :EndWhile

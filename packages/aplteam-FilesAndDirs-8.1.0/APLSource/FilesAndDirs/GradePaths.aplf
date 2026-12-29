@@ -1,0 +1,10 @@
+ grade←GradePaths paths;keys
+⍝ Returns the grade vector that puts `paths` in the order the listing functions return them.\\
+⍝ * Paths are compared segment by segment, so the contents of a folder follow the folder directly:
+⍝   every separator is replaced by `⎕UCS 0`, which sorts before any character a name can contain.
+⍝ * The comparison ignores case (`⎕C`); between names that differ only in case the code points
+⍝   decide, so `File` comes before `file`.
+⍝ The order is total, so the result does not depend on the order in which the file system
+⍝ delivered the names, and it is the same on all platforms.
+ keys←{(⎕UCS 0)@(∊∘'/\')⊢⍵}¨,¨paths
+ grade←⍋(⎕C keys){⍺ ⍵}¨keys

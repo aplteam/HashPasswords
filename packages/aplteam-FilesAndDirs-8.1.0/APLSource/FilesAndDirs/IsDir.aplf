@@ -1,0 +1,25 @@
+ r←IsDir path
+⍝ Returns 1 if `path` is a directory and 0 otherwise, even if `path` does exist as a file.\\
+⍝ `path` may also be a vector of paths; then the result is a Boolean vector of the same length.\\
+⍝ Notes:
+⍝ * A directory the current user cannot read is still a directory: the result is 1.
+⍝ * `C:\` is considered a directory, though strictly speaking it is not.
+ :If 1<|≡path
+     r←IsDir¨path
+ :Else
+     path←NormalizePath path
+     :Trap 11
+         :If r←⎕NEXISTS path
+             :If 'Win'≢APLTreeUtils2.GetOperatingSystem ⍬
+             :OrIf ~{(':'=0⊃⍵)∧CurrentSep=1⊃⍵}¯2↑path
+                 :Trap 22
+                     r←1=1 ⎕NINFO path
+                 :Else
+                     r←0
+                 :EndTrap
+             :EndIf
+         :EndIf
+     :Else
+         r←0
+     :EndTrap
+ :EndIf

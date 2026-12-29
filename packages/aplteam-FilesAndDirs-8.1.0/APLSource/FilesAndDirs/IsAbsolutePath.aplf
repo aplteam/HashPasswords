@@ -1,0 +1,10 @@
+ r←IsAbsolutePath path
+⍝ Returns 1 when `path` is absolute and 0 otherwise.
+⍝ On Windows a path is absolute when it starts with a drive letter followed by a separator, or with two separators (UNC).
+⍝ On Linux and Mac OS it is absolute when it starts with `/`.
+ path←NormalizePath,path
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     r←('\\'≡2↑path)∨':\'≡2↑1↓path
+ :Else
+     r←'/'=⊃path,' '
+ :EndIf

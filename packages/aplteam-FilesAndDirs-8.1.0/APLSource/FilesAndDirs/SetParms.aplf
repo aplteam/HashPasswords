@@ -1,0 +1,20 @@
+ {r}←parms SetParms parms_;names
+⍝ Sets variables in the namespace `parms` from `parms_` and returns `parms`.
+⍝ `parms` must hold every valid parameter with its default value; nothing else is accepted.
+⍝ `parms_` is either a namespace, a single key/value pair, or a vector of key/value pairs.
+⍝ Signals "Invalid parameter" when `parms_` names a parameter that `parms` does not hold.
+ :If 9=⎕NC'parms_'
+     names←parms_.⎕NL ¯2
+     :If 0<≢names
+         parms_←parms_.{⍵(⍎⍵)}¨names
+     :Else
+         parms_←⍬
+     :EndIf
+ :Else
+     parms_←,⊂∘,⍣(2=|≡parms_)⊣parms_
+ :EndIf
+ 'Invalid parameter'⎕SIGNAL 11/⍨0∊(⊃¨parms_)∊parms.⎕NL ¯2
+ :If 0<≢parms_
+     {}parms.{{⍎⍺,'←⍵'}/⍵}¨parms_
+ :EndIf
+ r←parms

@@ -1,0 +1,17 @@
+ bool←IsDirEmpty dir;PathIsDirectoryEmptyW;res;qdmx
+⍝ Returns 1 if `dir` is an empty directory and 0 otherwise. Signals error 22 if `dir` is not a directory.\\
+⍝ On Linux and Mac OS it calls `find`, which stops at the first entry, so a large directory costs no more than a small one.
+ ('Right argument is not a directory')⎕SIGNAL 22/⍨~IsDir dir
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     {}⎕NA'I2 Shlwapi.dll|PathIsDirectoryEmptyW <0T'
+     bool←PathIsDirectoryEmptyW⊂dir
+ :Else
+     dir←'expand'NormalizePath dir     ⍝ Absolute, so a name starting with "-" cannot be taken for an option
+     :Trap 11
+         res←⎕SH'find -H ',(QuoteForShell dir),' -maxdepth 0 -empty </dev/null 2>/dev/null'
+     :Else
+         qdmx←⎕DMX
+         ('Could not read directory: ',dir)⎕SIGNAL 11
+     :EndTrap
+     bool←0<≢res
+ :EndIf

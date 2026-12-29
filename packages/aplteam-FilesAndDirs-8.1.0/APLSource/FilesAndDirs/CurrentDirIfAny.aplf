@@ -1,0 +1,8 @@
+ r←CurrentDirIfAny
+⍝ Returns the current directory like `PWD`, or `''` when it does not exist anymore.\
+⍝ On Linux and Mac OS the current directory can be deleted; the operating system cannot report it then, and `PWD` signals a DOMAIN ERROR.
+ :Trap 11
+     r←PWD
+ :Else
+     r←''
+ :EndTrap

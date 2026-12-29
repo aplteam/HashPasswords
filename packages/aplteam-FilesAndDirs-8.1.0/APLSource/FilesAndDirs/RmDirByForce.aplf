@@ -1,0 +1,55 @@
+ (rc msg)←RmDirByForce path;buff;gone;i;os;max;qdmx;cmd
+⍝ Removes files and directories by force no matter what, including files that have the read-only flag set.\\
+⍝ Notes:
+⍝ * If `path` does not exist `(0 'Directory does not exist')` is returned
+⍝ * If `path` exists but is not a directory `(1 'Not a directory')` is returned
+⍝ * In case of success `(0 '')` is returned
+⍝ * If `path` could not be removed `1` and the messages of the operating system are returned
+⍝ * Wildcard characters (`*` and `?`) are not allowed as part of `path`
+⍝   If such characters are specified anyway then an error is signalled.\\
+⍝   This is true even on Linux and Mac OS despite the fact that these characters are legal in
+⍝   the names of any files and directories.
+⍝ * A root directory, the current directory and any of its parents are refused with an error, also when
+⍝   `path` only leads there, like `/tmp/..` or `.`
+⍝ * When `path` is a symbolic link to a directory (on Windows also a junction), only the link is removed and its target is
+⍝   left alone, also when `path` ends with a separator.
+⍝ * A symbolic link (or junction) whose target does not exist is removed as well.
+⍝ * The function checks whether `path` was successfully removed indeed.
+ AssertRemovable path
+ path←'expand'NormalizePath path
+ path←DropTrailingSep path   ⍝ With a trailing separator a link to a directory is followed, and the contents of its target would be deleted
+ 'Wildcard characters are not allowed'⎕SIGNAL 11/⍨∨/'*?'∊path
+ rc←0 ⋄ msg←''
+ :If ~⎕NEXISTS path
+     msg←'Directory does not exist'
+ :ElseIf ~(IsDir path)∨IsDanglingLink path      ⍝ IsDir cannot follow a link whose target is gone; the link itself is removed
+     rc←1
+     msg←'Not a directory'
+ :Else
+     os←⎕C APLTreeUtils2.GetOperatingSystem ⍬
+     max←3    ⍝ Attempts; after each one WaitForRemoval waits up to half a second
+     i←0
+     :Repeat
+         i+←1
+         :Trap 11
+             :Select os
+             :Case 'win'
+                 cmd←'rmdir /s /q "',(path~'"'),'"'
+                 cmd,←(i=max)/' 2>&1'   ⍝ Only the last attempt: in a session with the IDE, redirecting stderr made ⎕CMD take 5 seconds
+                 buff←⎕CMD cmd
+             :Else
+                 buff←⎕SH'rm -f -r -- ',(QuoteForShell path),' 2>&1 </dev/null || true'   ⍝ `|| true`: keep the messages
+             :EndSelect
+         :Else
+             qdmx←⎕DMX
+             buff←,⊂qdmx.Message
+         :EndTrap
+         gone←WaitForRemoval path
+     :Until gone∨max=i
+     :If ~gone
+         rc←1
+         :If 0=≢msg←{2↓∊'; '∘,¨⍵}(0<≢¨buff)/buff
+             msg←'Removing directory failed'
+         :EndIf
+     :EndIf
+ :EndIf

@@ -1,0 +1,11 @@
+ r←RealPath path;∆realpath;ok;buff
+⍝ Returns the absolute `path` with every symbolic link in it resolved, the way the operating system reports the current directory.\
+⍝ On Windows, and when `path` does not exist, `path` is returned unchanged.
+ r←path
+ :If 'Win'≢APLTreeUtils2.GetOperatingSystem ⍬
+     '∆realpath'⎕NA'P ',OS.GetSharedLib,'|realpath <0T1[] >0T1[]'
+     (ok buff)←∆realpath path 4096            ⍝ 4096 is PATH_MAX on Linux; Mac OS has 1024
+     :If 0≠ok                                 ⍝ realpath returns NULL when it fails
+         r←buff
+     :EndIf
+ :EndIf

@@ -1,0 +1,3 @@
+ r←QuoteForShell text
+⍝ Returns `text` in single quotes, so a POSIX shell takes it as one word; each `'` in it becomes `'\''`.
+ r←'''',('''' ⎕R '''\\''''' ⊢ ,text),''''

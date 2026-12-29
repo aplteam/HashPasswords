@@ -1,0 +1,17 @@
+ r←NPARTS path
+⍝ Returns folder, base name and extension of `path` like `⎕NPARTS`, but of the expanded and normalized `path`.\\
+⍝ `path` goes through `'expand' NormalizePath` first, so the result is the same on all platforms:
+⍝ * The folder is absolute and uses the separator of the current operating system.
+⍝ * Every `.` and `..` segment is removed: `/a/b/..` gives `/`, `a` and `''`, that is the parent of `b`.
+⍝ * `\` is a separator on all platforms, and environment variables are expanded.
+⍝ * A trailing separator still matters: `/a/b/` gives `/a/b/`, `''` and `''`, while `/a/b` gives `/a/`, `b` and `''`.
+⍝ * An empty `path` stands for the current directory: the folder is the current directory, base name and extension are empty.
+⍝ * The path is folded lexically: symbolic links are not followed, so `/a/link/..` gives `/`, `a` and `''`.\\
+⍝ `path` may also be a vector of paths; then the result has one item per path.
+ :If 1<|≡path
+     r←NPARTS¨path
+ :ElseIf 0=≢path
+     r←⎕NPARTS AddTrailingSep PWD
+ :Else
+     r←⎕NPARTS'expand'NormalizePath,path
+ :EndIf

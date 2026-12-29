@@ -1,0 +1,33 @@
+ {success}←MkDir path;counter;flag
+⍝ Make directory. If the directory already exists no action is taken and a 1 returned.\
+⍝ Any part of `path` which does not already exist will be created along the way.\
+⍝ In comparison with `⎕MKDIR` there are some differences:
+⍝ * This method normalizes `path`.
+⍝ * Errors 19 & 22 are trapped; then `success` is 0. That is the case, for example, when `path` is invalid,
+⍝   when it exists as a file or when the user has no right to create it.
+⍝ * The function overcomes a strange problem: on some systems `⎕MKDIR` reports success but the directory
+⍝   does not show up unless the code is traced. In that case it calls `⎕MKDIR` again, 10 times at most.\
+⍝ In any other respect `MkDir` acts like `3 ⎕MKDIR`.\
+⍝ `success` is 1 in case the directory was created successfully or already existed, otherwise 0.
+⍝ If `path` is nested then `success` will have the same length as `path`.
+ :If 2=|≡path
+     success←MkDir¨path
+ :Else
+     path←NormalizePath path
+     :If ~success←IsDir path
+         counter←flag←0
+         ⍝ This loop tries to overcome the problem that on some machines ⎕MKDIR does not work
+         ⍝ as expected. This cannot (!) be solved by a simple delay.
+         ⍝ However, tracing as well as the loop do work.
+         :Repeat
+             :Trap 19 22
+                 {}3 ⎕MKDIR path
+             :Else
+                 :Leave         ⍝ A real error: no point in trying again
+             :EndTrap
+             flag←⎕NEXISTS path
+             ⎕DL(~flag)×0.05×counter+1
+         :Until flag∨10≤counter←counter+1
+         success←IsDir path     ⍝ Not the result of ⎕MKDIR, which is 0 when a retry finds the directory already there
+     :EndIf
+ :EndIf

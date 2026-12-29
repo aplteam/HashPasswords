@@ -1,0 +1,9 @@
+ {r}←PolishCurrentDir;wsid
+⍝ If `⎕WSID` is relative (or the workspace is a clear one) this function does nothing.\\
+⍝ Otherwise the current directory is changed so that it becomes the path part of `⎕WSID`.\\
+⍝ Returns either `''` or the old directory in case of a change.
+ r←''
+ wsid←NormalizePath ⎕WSID
+ :If IsAbsolutePath wsid
+     r←NormalizePath Cd 0⊃APLTreeUtils2.SplitPath wsid
+ :EndIf

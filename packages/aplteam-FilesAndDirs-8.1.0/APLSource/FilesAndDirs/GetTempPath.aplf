@@ -1,0 +1,26 @@
+ path←GetTempPath;∆GetTempPath;os
+⍝ Returns the path to the temp directory on the current system, always with a trailing separator.\
+⍝ * On Windows the operating system is asked; it honours the environment variables `TMP` and `TEMP`.
+⍝ * On Linux and Mac OS the environment variable `TMPDIR` is honoured when it names an existing directory.
+⍝   Otherwise the result is `/tmp/` on Linux and `/private/tmp/` on Mac OS.\
+⍝ Note that on Mac OS `TMPDIR` is normally set to a directory private to the user, under `/var/folders/`.
+ :Select os←APLTreeUtils2.GetOperatingSystem ⍬
+ :Case 'Win'
+     '∆GetTempPath'⎕NA'I4 KERNEL32.C32|GetTempPath* I4 >T[]'
+     path←⊃↑/∆GetTempPath 1024 1024
+     :If 0=≢path
+         11 ⎕SIGNAL⍨'Problem getting Windows temp path!; rc=',⍕GetLastError
+     :Else
+         path←NormalizePath path
+     :EndIf
+ :CaseList 'Lin' 'Mac'
+     path←2 ⎕NQ #'GetEnvironment' 'TMPDIR'
+     :If 0=≢path
+     :OrIf ~IsDir path
+         path←('Mac'≡os)⊃'/tmp/' '/private/tmp/'
+     :EndIf
+     path←NormalizePath path
+     path,←'/'/⍨'/'≠⊃⌽path
+ :Else
+     .⍝ Huuh?!
+ :EndSelect

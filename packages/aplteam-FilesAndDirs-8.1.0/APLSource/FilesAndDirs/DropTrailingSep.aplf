@@ -1,0 +1,4 @@
+ path←DropTrailingSep path
+⍝ Drops a trailing separator (`/` or `\`) from `path`, if there is one.\\
+⍝ A path that consists of a separator only, like the root `/`, becomes empty.
+ path↓⍨←-(¯1↑path)∊'/\'

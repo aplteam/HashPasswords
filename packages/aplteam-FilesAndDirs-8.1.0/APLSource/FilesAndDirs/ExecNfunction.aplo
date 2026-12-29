@@ -1,0 +1,34 @@
+ {r}←x(f ExecNfunction)y;counter;max;sources;missing;qdmx;folders
+⍝ Use this to call `⎕NMOVE` or `⎕NCOPY`: it normalizes `x` and `y`, and it tries more than once before
+⍝ eventually giving up.\\
+⍝ Is an operator in order to allow constructs like this:\\
+⍝ ```
+⍝ targetPath (⎕NMOVE⍠('IfExists' 'Skip')FilesAndDirs.ExecNfunction) sourcePath
+⍝ ```
+⍝ Helpful in case a file is in use temporarily by, say, DropBox.\\
+⍝ Signals error 22 at once when a source does not exist, or when the folder a target is meant to go into does not
+⍝ exist: waiting would not help. When every attempt fails, the error of the last attempt is signalled, with the
+⍝ message of the operating system.
+ x←NormalizePath x
+ y←NormalizePath y
+ sources←{∨/'?*'∊⍵:⊃⎕NPARTS ⍵ ⋄ ⍵}¨⊆y          ⍝ For a name with wildcards only its directory can be checked
+ missing←(~⎕NEXISTS¨sources)/sources
+ ('Not found: ',⊃missing)⎕SIGNAL 22/⍨0<≢missing
+ folders←{IsDir ⍵:⍵ ⋄ ⊃⎕NPARTS ⍵}¨⊆x          ⍝ A target is either an existing folder or a name in a folder
+ missing←(~⎕NEXISTS¨folders)/folders←(0<≢¨folders)/folders
+ :If 0<≢missing
+     ⎕SIGNAL⊂('EN' 22)('Message'('Target folder not found: ',⊃missing))
+ :EndIf
+ counter←0
+ max←10
+ :Repeat
+     :Trap 19 22
+         r←x f y
+         :Return
+     :Else
+         qdmx←⎕DMX
+         ⎕DL 0.01×counter←counter+1
+     :EndTrap
+ :Until max<counter
+ ⎕SIGNAL⊂('EN'qdmx.EN)('Message'qdmx.Message)('OSError'qdmx.OSError)
+⍝Done

@@ -1,0 +1,67 @@
+ r←{parms_}ListDirs2 path;buff;part1;part2;parms;options;flag
+⍝ Lists all directories (but nothing else) in `path`.\\
+⍝ `path` must of course be a directory.\\
+⍝ You may specify parameters either as key/value pairs or via a namespace populated with variables.
+⍝ Only `recurse`, `depth`, `sort` and `dropPath` are accepted; any other name signals "Invalid parameter".
+⍝ `sort` defaults to 1; 0 keeps the order in which the operating system delivers the names.
+⍝ By default the result is sorted the same way on all platforms: case-insensitively, folder by folder
+⍝ (the contents of a folder follow the folder directly), with `File` before `file`.
+⍝ Examples:
+⍝ ~~~
+⍝ ('recurse' 2) FilesAndDirs.ListDirs2 ''      ⍝ returns all directories in and below the current dir.
+⍝ ('recurse' 2) FilesAndDirs.ListDirs2 'Test*'  ⍝ returns those whose names start with "Test".
+⍝ ~~~
+⍝
+⍝ ~~~
+⍝ parms←⎕ns''
+⍝ parms.recurse←2
+⍝ parms FilesAndDirs.ListDirs2 ''
+⍝ ~~~
+⍝ Alternatively you can specify these as key-values pairs like this:
+⍝ ```
+⍝ ('recurse' 1) FilesAndDirs.ListDirs2 path
+⍝ (('recurse' 1)('depth' 1)) FilesAndDirs.ListDirs2 path
+⍝ ```\\
+⍝ `recurse` is 0 (default) for just the contents of `path`, 1 for everything below `path`, and 2 for the same but
+⍝ skipping any directory that cannot be read; with 1 such a directory signals a FILE ACCESS ERROR (19).\\
+⍝ Signals error 22 ("Right argument is not a directory") when the folder part of `path` is not a directory.\\
+⍝ `depth` limits how far `recurse` goes down: 0 lists just the contents of `path`, 1 adds the contents of its
+⍝ sub-directories, and so on; ¯1 (default) means all levels. `depth` is ignored when `recurse` is 0.\\
+⍝ `depth` requires Dyalog 19.0 or later: on 18.2, setting it while `recurse` is not 0 signals 11 (DOMAIN ERROR).\\
+⍝ `dropPath` (default 0): with 1 the names are returned relative to the folder that was listed, which is `path` itself or, with a pattern like `C:/x/Test*`, its folder part.
+⍝ A recursive listing keeps the sub-folders, like `Sub/file.txt`, so equal names in different sub-folders can be told apart.\
+⍝ An empty `path` stands for the current directory.\\
+⍝ `*` and `?` are treated as wildcard characters. That means that `FilesAndDirs` cannot deal with files
+⍝ that contain a `*` or a `?` as part of any name, be it directory or filename; under Linux and Mac OS
+⍝ these are legal characters for filenames and directory names.\\
+⍝ Returns a vector of text vectors in case anything was found and `''` otherwise.
+ 'parms'⎕NS''
+ parms.recurse←0
+ parms.depth←¯1
+ parms.sort←1
+ parms.dropPath←0
+ :If flag←0<⎕NC'parms_'
+     parms SetParms parms_
+ :EndIf
+ AssertDepthWorks parms
+ path←NormalizePath,path
+ :If 0=≢path
+     path←PWD
+ :EndIf
+ (part1 part2)←APLTreeUtils2.SplitPath path
+ 'Wildcard characters are allowed only in the last part of a path'⎕SIGNAL 11/⍨∨/'?*'∊part1
+ path←DropTrailingSep path
+ path,←(~∨/'?*'∊path)/CurrentSep
+ 'Right argument is not a directory'⎕SIGNAL 22/⍨0=IsDir{~∨/'*?'∊⍵:⍵ ⋄ 0⊃⎕NPARTS ⍵}path
+ options←('recurse'parms.recurse)('type'(0 1))('sort'parms.sort)('dropPath'parms.dropPath)
+ :If flag
+ :AndIf parms.depth≠¯1
+     options,←⊂('depth'parms.depth)
+ :EndIf
+ buff←options Dir2 path
+ r←''
+ :If 0<≢buff
+ :AndIf 0<≢buff←(1=1⊃buff)/0⊃buff
+     r←NormalizePath buff
+ :EndIf
+⍝Done

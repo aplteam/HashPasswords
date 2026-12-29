@@ -1,0 +1,4 @@
+ AssertDepthWorks parms
+⍝ Signals 11 when `parms` asks for a limited `depth` with `recurse` not 0 on a version of Dyalog older than 19.0:
+⍝ there the `Recurse` option of `⎕NINFO` accepts no depth.
+ 'The parameter "depth" requires Dyalog 19.0 or later'⎕SIGNAL 11/⍨(¯1≠parms.depth)∧(0≠parms.recurse)∧~APLTreeUtils2.AtLeastVersion 19

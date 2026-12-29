@@ -1,0 +1,32 @@
+ AssertRemovable path;p;cwd;sep;isRoot;os;folder
+⍝ Signals an error when removing `path` would remove a root directory, or the current directory.\\
+⍝ `path` is made absolute first, so `/tmp/..`, `.` and a parent of the current directory are caught as well.\\
+⍝ Root means `/` on Linux and Mac OS, and a drive (`C:\`) or a UNC share (`\\server\share`) on Windows.\\
+⍝ On Windows and Mac OS the comparison with the current directory ignores case.\\
+⍝ On Linux and Mac OS symbolic links in the folder part of `path` are resolved, because the operating system reports the
+⍝ current directory with links resolved; on Mac OS `/var`, and with it the temp folder, is such a link.
+⍝ A link at the end of `path` is not resolved: removing it leaves its target alone.
+ sep←CurrentSep
+ os←APLTreeUtils2.GetOperatingSystem ⍬
+ p←'expand'NormalizePath path
+ p←DropTrailingSep p
+ :If 'Win'≡os
+     :If '\\'≡2↑p
+         isRoot←1≥+/sep=2↓p
+     :Else
+         isRoot←2≥≢p
+     :EndIf
+ :Else
+     isRoot←0=≢p                        ⍝ DropTrailingSep turned the root into an empty vector
+ :EndIf
+ :If 'Win'≢os
+ :AndIf ~isRoot
+     folder←⊃0 ⎕NPARTS p                ⍝ Like /var/folders/x/ for /var/folders/x/name
+     p←(DropTrailingSep RealPath folder),sep,(≢folder)↓p
+ :EndIf
+ cwd←CurrentDirIfAny                    ⍝ '' when it was deleted: then there is nothing to protect
+ :If (⊂os)∊'Win' 'Mac'
+     (p cwd)←⎕C p cwd                   ⍝ Not case sensitive on Windows, nor by default on Mac OS; on a case-sensitive volume this refuses too much rather than too little
+ :EndIf
+ '"path" must not be a root directory'⎕SIGNAL 11/⍨isRoot
+ '"path" must not be the current directory or one of its parents'⎕SIGNAL 11/⍨(p,sep)≡(≢p,sep)↑cwd,sep

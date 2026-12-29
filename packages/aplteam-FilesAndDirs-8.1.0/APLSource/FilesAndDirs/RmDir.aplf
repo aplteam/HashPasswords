@@ -1,0 +1,70 @@
+ {(rc en more)}←{mustBeEmpty}RmDir path;flags;flag;counter;qdmx
+⍝ Tries to remove `path`.\\
+⍝ The method attempts to remove `path` and, by default, **all its contents**.\\
+⍝ If for some reason you want to make sure that `path` is only removed when empty you can
+⍝ specify a 1 as left argument. In that case the method will not do anything if the directory
+⍝ `path` is not empty.\\
+⍝ However, the method may still be partly successful because it might have deleted files
+⍝ in `path` before it actually fails to remove the directory `path` itself.\\
+⍝ The result is a three-element vector:
+⍝ 1. `rc`: return code with 0 for "okay" (=deleted) and 1 otherwise.
+⍝ 1. `en`: event number (`⎕EN`) in case of an error.
+⍝ 1. `more`: empty text vector in case `rc` is 0 and possible additional information otherwise.\\
+⍝ Notes:
+⍝ * If `path` does not exist `(0 0 'Directory does not exist')` is returned
+⍝ * If `path` exists but is not a directory `(1 22 'Not a directory')` is returned
+⍝ * Wildcard characters (`*` and `?`) are not allowed as part of `path`
+⍝   If such characters are specified anyway then an error is signalled.\\
+⍝   This is true even under Linux and Mac OS despite the fact that these characters are legal in
+⍝   the names of any files and directories.
+⍝ * If `path` is a nested vector `RmDir` calls itself recursively. The length of `rc` and `en` and `more`
+⍝   match `≢path` in this case.
+⍝ * The underlying system function ⎕NDELETE cannot delete read-only files. That means that you cannot
+⍝   delete a directory that contains a folder .git, for example. See `RmDirByForce` as an alternative
+⍝ * A root directory, the current directory and any of its parents are refused with an error, also when
+⍝   `path` only leads there, like `/tmp/..` or `.`
+⍝ * When `path` is a symbolic link to a directory (on Windows also a junction), only the link is removed and its target is
+⍝   left alone, also when `path` ends with a separator.
+⍝ * A symbolic link (or junction) whose target does not exist is removed as well.
+ mustBeEmpty←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'mustBeEmpty'
+ 'Invalid left argument.'⎕SIGNAL 11/⍨~(⊂mustBeEmpty)∊0 1
+ rc←0 ⋄ en←0 ⋄ more←''
+ 'Wildcard characters are not allowed'⎕SIGNAL 11/⍨∨/'*?'∊path
+ :If 2=|≡path
+     (rc en more)←↓⍉↑mustBeEmpty RmDir¨,path
+ :Else
+     AssertRemovable path
+     path←'expand'NormalizePath path
+     path←DropTrailingSep path   ⍝ With a trailing separator a link to a directory is followed, and the contents of its target would be deleted
+     :If ⎕NEXISTS path
+         :If (IsDir path)∨IsDanglingLink path      ⍝ IsDir cannot follow a link whose target is gone; the link itself is removed
+             flags←1+2×~mustBeEmpty
+             counter←flag←0
+             :Repeat
+                 :Trap 19 22
+                     flags ⎕NDELETE path
+                     flag←1
+                 :Else
+                     qdmx←⎕DMX                      ⍝ First: IsDirEmpty below may reset ⎕DMX
+                     :If mustBeEmpty
+                     :AndIf ~IsDirEmpty path
+                         counter←4                  ⍝ Not empty: waiting would not change that
+                     :EndIf
+                     :If 4>counter←counter+1
+                         ⎕DL 0.1×counter
+                     :Else
+                         en←qdmx.EN
+                         more←qdmx.EM
+                         flag←rc←1
+                     :EndIf
+                 :EndTrap
+             :Until flag
+         :Else
+             more←'Not a directory'
+             rc←1
+             en←22
+         :EndIf
+     :Else
+         more←'Directory does not exist'
+     :EndIf
+ :EndIf

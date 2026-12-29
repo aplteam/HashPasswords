@@ -1,0 +1,9 @@
+ names←folder DropFolder names
+⍝ Drops `folder` from the start of every name in `names`, a path or a vector of paths.\
+⍝ Signals 11 when a name does not start with `folder`, rather than returning damaged names.
+ :If 1≥|≡names
+     names←⊃folder DropFolder,⊂names
+ :Else
+     'Internal error: a name does not start with the folder'⎕SIGNAL 11/⍨~∧/folder∘{⍺≡(≢⍺)↑⍵}¨names
+     names←(≢folder)↓¨names
+ :EndIf

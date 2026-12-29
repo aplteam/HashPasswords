@@ -1,0 +1,10 @@
+ r←IsDanglingLink path
+⍝ Returns 1 when `path` is a symbolic link (on Windows also a junction) whose target does not exist, and 0 otherwise.
+ r←0
+ :If IsSymbolicLink path
+     :Trap 22
+         {}1 ⎕NINFO path                ⍝ Follows the link
+     :Else
+         r←1
+     :EndTrap
+ :EndIf

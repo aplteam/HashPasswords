@@ -1,0 +1,8 @@
+ EnforceBackslash←{
+⍝ Use this if you must make sure that `path` contains `\` rather than `/`.\\
+⍝ `⍵` may also be a vector of paths.
+     1<|≡⍵:∇¨⍵
+     ~'/'∊r←⍵:r
+     ((r='/')/r)←'\'
+     r
+ }
