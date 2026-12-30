@@ -120,22 +120,22 @@ ul li, ol li {margin: 8pt 3pt;}
 </head>
 <body>
 <h1 id="top">Coverage Report</h1>
-<p>Watched: 14 fns/opr within <code>#.HashPasswords.HashPasswords</code></p>
+<p>Watched: 25 fns/opr within <code>#.HashPasswords.HashPasswords</code></p>
 <p>The test suite was executed 4 times:</p>
 <table>
 <thead>
 <tr><th>Executed at</th><th>APLVersion</th><th>Memory (MB)</th></tr>
 </thead>
 <tbody>
-<tr><td>2026-12-29 17:22:05</td><td>Windows-64 ⋄ 18.2.55401.0 ⋄ W ⋄ Development</td><td>113</td></tr>
-<tr><td>2026-12-29 17:49:32</td><td>Linux-64 ⋄ 19.0.52383.0 ⋄ S ⋄ Development</td><td>117</td></tr>
-<tr><td>2026-12-29 17:53:55</td><td>Mac-64 ⋄ 21.0.55109.0 ⋄ S ⋄ Development</td><td>117</td></tr>
-<tr><td>2026-12-29 18:08:17</td><td>Windows-64 ⋄ 18.2.55401.0 ⋄ W ⋄ Development</td><td>113</td></tr>
+<tr><td>2026-12-29 20:02:38</td><td>Mac-64 ⋄ 21.0.55109.0 ⋄ S ⋄ Development</td><td>117</td></tr>
+<tr><td>2026-12-29 20:06:48</td><td>Windows-64 ⋄ 18.2.55401.0 ⋄ W ⋄ Development</td><td>112</td></tr>
+<tr><td>2026-12-29 20:07:12</td><td>Windows-64 ⋄ 18.2.55401.0 ⋄ W ⋄ Development</td><td>112</td></tr>
+<tr><td>2026-12-29 20:16:15</td><td>Linux-64 ⋄ 19.0.52383.0 ⋄ S ⋄ Development</td><td>117</td></tr>
 </tbody>
 </table>
-<p>Overall 94% of the testable code is covered.</p>
+<p>Overall 97% of the testable code is covered.</p>
 <p>(Comment lines, empty lines, all <code>:End</code>* lines etc. are ignored)</p>
-<p>12 of the fns/opr are 100% covered.</p>
+<p>23 of the fns/opr are 100% covered.</p>
 <div id="partly-covered" class="keep-together">
 <table id="percent">
 <thead>
@@ -145,17 +145,28 @@ ul li, ol li {margin: 8pt 3pt;}
 <tr><td><a href="#listing_1" title="Link to listing">#.HashPasswords.HashPasswords.Version</a></td><td>4, 10</td><td>60</td><td>5</td></tr>
 <tr><td><a href="#listing_2" title="Link to listing">#.HashPasswords.HashPasswords.Hex</a></td><td>8</td><td>83</td><td>6</td></tr>
 <tr class="fullyCovered"><td><a href="#listing_3" title="Link to listing">#.HashPasswords.HashPasswords.Assert</a></td><td></td><td>100</td><td>1</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_4" title="Link to listing">#.HashPasswords.HashPasswords.CreateSalt</a></td><td></td><td>100</td><td>3</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_5" title="Link to listing">#.HashPasswords.HashPasswords.Dispose</a></td><td></td><td>100</td><td>1</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_6" title="Link to listing">#.HashPasswords.HashPasswords.Hash</a></td><td></td><td>100</td><td>3</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_7" title="Link to listing">#.HashPasswords.HashPasswords.Init_SHA256</a></td><td></td><td>100</td><td>22</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_8" title="Link to listing">#.HashPasswords.HashPasswords.Is64Bit</a></td><td></td><td>100</td><td>1</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_9" title="Link to listing">#.HashPasswords.HashPasswords.IsDotNetCore</a></td><td></td><td>100</td><td>1</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_10" title="Link to listing">#.HashPasswords.HashPasswords.Public</a></td><td></td><td>100</td><td>1</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_11" title="Link to listing">#.HashPasswords.HashPasswords.API.CreateSalt</a></td><td></td><td>100</td><td>1</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_12" title="Link to listing">#.HashPasswords.HashPasswords.API.Dispose</a></td><td></td><td>100</td><td>1</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_13" title="Link to listing">#.HashPasswords.HashPasswords.API.Hash</a></td><td></td><td>100</td><td>1</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_14" title="Link to listing">#.HashPasswords.HashPasswords.API.Init_SHA256</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_4" title="Link to listing">#.HashPasswords.HashPasswords.AssociatePBKDF2</a></td><td></td><td>100</td><td>14</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_5" title="Link to listing">#.HashPasswords.HashPasswords.CreateSalt</a></td><td></td><td>100</td><td>3</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_6" title="Link to listing">#.HashPasswords.HashPasswords.DefaultIterations</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_7" title="Link to listing">#.HashPasswords.HashPasswords.Dispose</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_8" title="Link to listing">#.HashPasswords.HashPasswords.FindCongaLibrary</a></td><td></td><td>100</td><td>6</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_9" title="Link to listing">#.HashPasswords.HashPasswords.Hash</a></td><td></td><td>100</td><td>3</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_10" title="Link to listing">#.HashPasswords.HashPasswords.HashPassword</a></td><td></td><td>100</td><td>6</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_11" title="Link to listing">#.HashPasswords.HashPasswords.Init_SHA256</a></td><td></td><td>100</td><td>18</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_12" title="Link to listing">#.HashPasswords.HashPasswords.Is64Bit</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_13" title="Link to listing">#.HashPasswords.HashPasswords.IsDotNetCore</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_14" title="Link to listing">#.HashPasswords.HashPasswords.IsValidIterations</a></td><td></td><td>100</td><td>4</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_15" title="Link to listing">#.HashPasswords.HashPasswords.PBKDF2</a></td><td></td><td>100</td><td>7</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_16" title="Link to listing">#.HashPasswords.HashPasswords.PasswordMethod</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_17" title="Link to listing">#.HashPasswords.HashPasswords.Public</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_18" title="Link to listing">#.HashPasswords.HashPasswords.ToUTF8</a></td><td></td><td>100</td><td>3</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_19" title="Link to listing">#.HashPasswords.HashPasswords.VerifyPassword</a></td><td></td><td>100</td><td>13</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_20" title="Link to listing">#.HashPasswords.HashPasswords.API.CreateSalt</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_21" title="Link to listing">#.HashPasswords.HashPasswords.API.Dispose</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_22" title="Link to listing">#.HashPasswords.HashPasswords.API.Hash</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_23" title="Link to listing">#.HashPasswords.HashPasswords.API.HashPassword</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_24" title="Link to listing">#.HashPasswords.HashPasswords.API.Init_SHA256</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_25" title="Link to listing">#.HashPasswords.HashPasswords.API.VerifyPassword</a></td><td></td><td>100</td><td>1</td></tr>
 </tbody>
 </table>
 </div>
@@ -208,7 +219,7 @@ $(document).ready(function() {
             }
         },
         {
-            text: "Fully covered (12)",
+            text: "Fully covered (23)",
             titleAttr: "100%",
             className: "active",
             action: function ( e, dt, node, config ) {
@@ -222,7 +233,7 @@ $(document).ready(function() {
             }
         },
         {
-            text: "All (14)",
+            text: "All (25)",
             titleAttr: "all",
             className: "active",
             action: function ( e, dt, node, config ) {
@@ -282,19 +293,60 @@ $(document).ready(function() {
 <code class="header" id="listing_3">#.HashPasswords.HashPasswords.Assert &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  Assert←{⍺←'' ⋄ (,1)≡,⍵:r←1 ⋄ ⎕ML←1 ⋄ ⍺ ⎕SIGNAL 1↓(⊃∊⍵),11}</code>
 </div>
-<code class="header" id="listing_4">#.HashPasswords.HashPasswords.CreateSalt &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_4">#.HashPasswords.HashPasswords.AssociatePBKDF2 &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  AssociatePBKDF2</code>
+<code> [1]  ⍝ Creates the namespace `KDF` with the external functions needed for PBKDF2.\\</code>
+<code> [2]  ⍝ On Windows that is a function of the operating system (Windows 10 or later), otherwise functions of the Conga library.</code>
+<code> [3]   ns←⎕NS''</code>
+<code> [4]   :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬</code>
+<code> [5]       'DeriveKey'ns.⎕NA'U4 bcrypt|BCryptDeriveKeyPBKDF2 P &lt;U1[] U4 &lt;U1[] U4 U8 &gt;U1[] U4 U4'</code>
+<code> [6]   :Else</code>
+<code> [7]       filename←FindCongaLibrary</code>
+<code> [8]       'SetKey'ns.⎕NA filename,'|nettle_hmac_sha256_set_key &gt;I1[1024] P &lt;U1[]'</code>
+<code> [9]       'DeriveKey'ns.⎕NA filename,'|nettle_pbkdf2 =I1[1024] P P P U4 P &lt;U1[] P &gt;U1[]'</code>
+<code> [10] ⍝ `nettle_pbkdf2` needs the addresses of two other functions of the library:</code>
+<code> [11]      library←(1+'Mac'≡APLTreeUtils2.GetOperatingSystem ⍬)⊃'libdl.so.2' '/usr/lib/libc.dylib'</code>
+<code> [12]      'Open'ns.⎕NA'P ',library,'|dlopen &lt;0T1[] I4'</code>
+<code> [13]      'Address'ns.⎕NA'P ',library,'|dlsym P &lt;0T1[]'</code>
+<code> [14]      handle←ns.Open filename 2                    ⍝ 2 is RTLD_NOW</code>
+<code> [15]      ns.Update←ns.Address handle'nettle_hmac_sha256_update'</code>
+<code> [16]      ns.Digest←ns.Address handle'nettle_hmac_sha256_digest'</code>
+<code> [17]      'Conga DLL does not offer the functions needed'Assert~0∊ns.(Update Digest)</code>
+<code> [18]  :EndIf</code>
+<code> [19]  KDF←ns                                           ⍝ Only now: its existence means "initialized"</code>
+</div>
+<code class="header" id="listing_5">#.HashPasswords.HashPasswords.CreateSalt &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  salt←CreateSalt length</code>
 <code> [1] ⍝ Returns a random salt of `length` characters, drawn from the ASCII letters `a-z` and `A-Z` and the digits `0-9`.</code>
 <code> [2]  ⎕RL←⍬ 2    ⍝ Use the operating system's random number generator: a seed derived from the time would make salts guessable</code>
 <code> [3]  alp←(⎕C ⎕A),⎕A,⎕D</code>
 <code> [4]  salt←alp[?length⍴≢alp]</code>
 </div>
-<code class="header" id="listing_5">#.HashPasswords.HashPasswords.Dispose &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
-<div class="code-block"><code>  Dispose</code>
-<code> [1] ⍝ Removes the `SHA256` object created by `Init_SHA256`.</code>
-<code> [2]  ⎕EX'SHA256'</code>
+<code class="header" id="listing_6">#.HashPasswords.HashPasswords.DefaultIterations &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  r←DefaultIterations</code>
+<code> [1] ⍝ Returns the number of iterations `HashPassword` uses by default.\\</code>
+<code> [2] ⍝ This is what OWASP recommends for PBKDF2 with HMAC-SHA-256, see</code>
+<code> [3] ⍝ &lt;https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html&gt;</code>
+<code> [4]  r←600000</code>
 </div>
-<code class="header" id="listing_6">#.HashPasswords.HashPasswords.Hash &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_7">#.HashPasswords.HashPasswords.Dispose &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  Dispose</code>
+<code> [1] ⍝ Removes everything created by `Init_SHA256` and by the functions for passwords.</code>
+<code> [2]  ⎕EX'SHA256' 'KDF'</code>
+</div>
+<code class="header" id="listing_8">#.HashPasswords.HashPasswords.FindCongaLibrary &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  filename←FindCongaLibrary</code>
+<code> [1]  ⍝ Returns the full name of the Conga library to be used on Linux and macOS.\\</code>
+<code> [2]  ⍝ Looks into the folder `PathToCongaDLLs` or, when that is empty, into `lib/` of the running Dyalog installation.</code>
+<code> [3]   :If 0=≢path←PathToCongaDLLs</code>
+<code> [4]       path←(2 ⎕NQ #'GetEnvironment' 'Dyalog'),'/lib/'</code>
+<code> [5]   :EndIf</code>
+<code> [6]   extension←(1+'Mac'≡APLTreeUtils2.GetOperatingSystem ⍬)⊃'so' 'dylib'</code>
+<code> [7]   filenames←FilesAndDirs.ListFiles2(FilesAndDirs.AddTrailingSep path),'libconga??ssl',((1+Is64Bit)⊃'32' '64'),'.',extension</code>
+<code> [8]   'Conga DLL not found'Assert 0&lt;≢filenames     ⍝ Test the list: `⊃` of an empty one is a blank, not empty</code>
+<code> [9]   filename←⊃filenames</code>
+</div>
+<code class="header" id="listing_9">#.HashPasswords.HashPasswords.Hash &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  hash←Hash password</code>
 <code> [1] ⍝ Returns the SHA-256 hash of `password`, encoded as UTF-8, as 64 lowercase hex digits.\\</code>
 <code> [2] ⍝ If `Init_SHA256` has not been called yet, `Hash` calls it.</code>
@@ -304,7 +356,20 @@ $(document).ready(function() {
 <code> [6]  hash←,Hex SHA256.ComputeHash⊂'UTF-8'⎕UCS password</code>
 <code> [7]  ⍝Done</code>
 </div>
-<code class="header" id="listing_7">#.HashPasswords.HashPasswords.Init_SHA256 &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_10">#.HashPasswords.HashPasswords.HashPassword &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  stored←{iterations}HashPassword password</code>
+<code> [1]  ⍝ Returns a text vector to be stored instead of `password`; check a password against it with `VerifyPassword`.\\</code>
+<code> [2]  ⍝ Creates a new salt with every call, so the result is always different. It has four parts separated by `$`:</code>
+<code> [3]  ⍝ the method, the number of iterations, the salt and the hash.\\</code>
+<code> [4]  ⍝ `iterations` defaults to `DefaultIterations`. More iterations make the function slower, also for an attacker.</code>
+<code> [5]   iterations←{0&lt;⎕NC ⍵:⍎⍵ ⋄ DefaultIterations}'iterations'</code>
+<code> [6]   'The number of iterations must be an integer between 1 and 2147483647'Assert IsValidIterations iterations</code>
+<code> [7]   ⎕PP←17</code>
+<code> [8]   salt←CreateSalt 22                               ⍝ 22 characters out of 62 are worth about 131 bits</code>
+<code> [9]   key←PBKDF2(ToUTF8 password)(ToUTF8 salt)iterations</code>
+<code> [10]  stored←PasswordMethod,'$',(⍕iterations),'$',salt,'$',,Hex key</code>
+</div>
+<code class="header" id="listing_11">#.HashPasswords.HashPasswords.Init_SHA256 &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  {r}←{force}Init_SHA256 dummy</code>
 <code> [1]  ⍝ Makes the necessary preparations for hashing a password.\\</code>
 <code> [2]  ⍝ Once initialized, the function does not run its code again, except when a 1 is passed as `⍺`.\\</code>
@@ -324,47 +389,102 @@ $(document).ready(function() {
 <code> [16]          :EndIf</code>
 <code> [17]          SHA256←⎕NEW System.Security.Cryptography.SHA256Managed</code>
 <code> [18]      :Else</code>
-<code> [19]          :If 0=≢path←PathToCongaDLLs</code>
-<code> [20]              path←(2 ⎕NQ #'GetEnvironment' 'Dyalog'),'/lib/'</code>
-<code> [21]          :EndIf</code>
-<code> [22]          filenames←FilesAndDirs.ListFiles2(FilesAndDirs.AddTrailingSep path),'libconga??ssl',((1+Is64Bit)⊃'32' '64'),'.',(1+'Mac'≡OS)⊃'so' 'dylib'</code>
-<code> [23]          'Conga DLL not found'Assert 0&lt;≢filenames     ⍝ Test the list: `⊃` of an empty one is a blank, not empty</code>
-<code> [24]          filename←⊃filenames</code>
-<code> [25]          'SHA256'⎕NS''                                ⍝ Only now: its existence means "initialized"</code>
-<code> [26]          'Init'SHA256.⎕NA filename,'|nettle_sha256_init &gt;I1[112]'</code>
-<code> [27]          'Update'SHA256.⎕NA filename,'|nettle_sha256_update =I1[112] U8 &lt;T1[]'</code>
-<code> [28]          'Digest'SHA256.⎕NA filename,'|nettle_sha256_digest =I1[112] U8 &gt;U1[32]'</code>
-<code> [29]          SHA256.⎕FX'digest←ComputeHash data;ctx' 'data←⎕UCS⊃data' 'ctx←Init 112' 'ctx←Update ctx(⍴data)data' '(ctx digest)←Digest ctx 32 32'</code>
-<code> [30]      :EndIf</code>
-<code> [31]  :EndIf</code>
+<code> [19]          filename←FindCongaLibrary</code>
+<code> [20]          'SHA256'⎕NS''                                ⍝ Only now: its existence means "initialized"</code>
+<code> [21]          'Init'SHA256.⎕NA filename,'|nettle_sha256_init &gt;I1[112]'</code>
+<code> [22]          'Update'SHA256.⎕NA filename,'|nettle_sha256_update =I1[112] U8 &lt;T1[]'</code>
+<code> [23]          'Digest'SHA256.⎕NA filename,'|nettle_sha256_digest =I1[112] U8 &gt;U1[32]'</code>
+<code> [24]          SHA256.⎕FX'digest←ComputeHash data;ctx' 'data←⎕UCS⊃data' 'ctx←Init 112' 'ctx←Update ctx(⍴data)data' '(ctx digest)←Digest ctx 32 32'</code>
+<code> [25]      :EndIf</code>
+<code> [26]  :EndIf</code>
 </div>
-<code class="header" id="listing_8">#.HashPasswords.HashPasswords.Is64Bit &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_12">#.HashPasswords.HashPasswords.Is64Bit &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  r←Is64Bit</code>
 <code> [1] ⍝ Returns 1 for a 64-bit interpreter and 0 for a 32-bit one.</code>
 <code> [2]  r←∨/'-64'⍷1⊃'#'⎕WG'APLVersion'</code>
 </div>
-<code class="header" id="listing_9">#.HashPasswords.HashPasswords.IsDotNetCore &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_13">#.HashPasswords.HashPasswords.IsDotNetCore &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  r←IsDotNetCore</code>
 <code> [1] ⍝ Returns 1 when the interpreter uses .NET (formerly .NET Core), and 0 when it uses .NET Framework or neither.</code>
 <code> [2]  r←1=1⊃2250⌶0</code>
 </div>
-<code class="header" id="listing_10">#.HashPasswords.HashPasswords.Public &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_14">#.HashPasswords.HashPasswords.IsValidIterations &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  IsValidIterations←{</code>
+<code> [1] ⍝ Returns 1 when `⍵` can be used as the number of iterations: an integer scalar from 1 to 2147483647.</code>
+<code> [2]      0≠≡⍵:0</code>
+<code> [3]      ~2|⎕DR ⍵:0            ⍝ Not a number</code>
+<code> [4]      ⍵≠⌊⍵:0</code>
+<code> [5]      (1≤⍵)∧⍵≤2147483647</code>
+<code> [6]  }</code>
+</div>
+<code class="header" id="listing_15">#.HashPasswords.HashPasswords.PBKDF2 &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  key←PBKDF2(password salt iterations)</code>
+<code> [1]  ⍝ Returns the 32 bytes PBKDF2 with HMAC-SHA-256 derives from `password` and `salt`.\\</code>
+<code> [2]  ⍝ `password` and `salt` are vectors of bytes, given as integers from 0 to 255, and so is the result.</code>
+<code> [3]   :If 0=⎕NC'KDF'</code>
+<code> [4]       AssociatePBKDF2</code>
+<code> [5]   :EndIf</code>
+<code> [6]   :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬</code>
+<code> [7]       (rc key)←KDF.DeriveKey 177 password(≢password)salt(≢salt)iterations 32 32 0     ⍝ 177 is BCRYPT_HMAC_SHA256_ALG_HANDLE</code>
+<code> [8]       ('BCryptDeriveKeyPBKDF2 failed with ',⍕rc)Assert 0=rc</code>
+<code> [9]   :Else</code>
+<code> [10]      context←KDF.SetKey 1024(≢password)password                                      ⍝ More than the 336 bytes nettle needs</code>
+<code> [11]      (context key)←KDF.DeriveKey context KDF.Update KDF.Digest 32 iterations(≢salt)salt 32 32</code>
+<code> [12]  :EndIf</code>
+</div>
+<code class="header" id="listing_16">#.HashPasswords.HashPasswords.PasswordMethod &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  r←PasswordMethod</code>
+<code> [1] ⍝ Returns the name of the method that is the first part of every stored password hash.</code>
+<code> [2]  r←'pbkdf2-sha256'</code>
+</div>
+<code class="header" id="listing_17">#.HashPasswords.HashPasswords.Public &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  r←Public</code>
 <code> [1] ⍝ Returns the names of the functions that make up the API.</code>
-<code> [2]  r←'Init_SHA256' 'CreateSalt' 'Hash' 'Dispose'</code>
+<code> [2]  r←'HashPassword' 'VerifyPassword' 'Init_SHA256' 'CreateSalt' 'Hash' 'Dispose'</code>
 </div>
-<code class="header" id="listing_11">#.HashPasswords.HashPasswords.API.CreateSalt &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_18">#.HashPasswords.HashPasswords.ToUTF8 &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  bytes←ToUTF8 text</code>
+<code> [1] ⍝ Returns the UTF-8 encoding of `text` (a character scalar or vector) as a vector of integers from 0 to 255.</code>
+<code> [2]  'The password must be a character vector'Assert APLTreeUtils2.IsChar text</code>
+<code> [3]  'The password must be a character vector'Assert 1≥≢⍴text</code>
+<code> [4]  bytes←'UTF-8'⎕UCS,text</code>
+</div>
+<code class="header" id="listing_19">#.HashPasswords.HashPasswords.VerifyPassword &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  r←password VerifyPassword stored</code>
+<code> [1]  ⍝ Returns 1 when `password` is the one `stored` was created from by `HashPassword`, and 0 otherwise.\\</code>
+<code> [2]  ⍝ Signals an error when `stored` is not a result of `HashPassword`, so that damaged data is not taken for a wrong password.</code>
+<code> [3]   msg←'The right argument was not created by "HashPassword"'</code>
+<code> [4]   msg Assert APLTreeUtils2.IsChar stored</code>
+<code> [5]   msg Assert 1=≢⍴stored</code>
+<code> [6]   parts←'$'(≠⊆⊢)stored</code>
+<code> [7]   msg Assert 4=≢parts</code>
+<code> [8]   (method iterations salt hash)←parts</code>
+<code> [9]   msg Assert method≡PasswordMethod</code>
+<code> [10]  (valid iterations)←⎕VFI iterations</code>
+<code> [11]  msg Assert valid≡,1</code>
+<code> [12]  iterations←⊃iterations</code>
+<code> [13]  msg Assert IsValidIterations iterations</code>
+<code> [14]  msg Assert(64=≢hash)∧∧/hash∊⎕D,'abcdef'</code>
+<code> [15]  r←hash≡,Hex PBKDF2(ToUTF8 password)(ToUTF8 salt)iterations</code>
+</div>
+<code class="header" id="listing_20">#.HashPasswords.HashPasswords.API.CreateSalt &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  CreateSalt←{##.CreateSalt ⍵}</code>
 </div>
-<code class="header" id="listing_12">#.HashPasswords.HashPasswords.API.Dispose &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_21">#.HashPasswords.HashPasswords.API.Dispose &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  Dispose</code>
 <code> [1]  ##.Dispose</code>
 </div>
-<code class="header" id="listing_13">#.HashPasswords.HashPasswords.API.Hash &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_22">#.HashPasswords.HashPasswords.API.Hash &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  Hash←{##.Hash ⍵}</code>
 </div>
-<code class="header" id="listing_14">#.HashPasswords.HashPasswords.API.Init_SHA256 &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_23">#.HashPasswords.HashPasswords.API.HashPassword &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  HashPassword←{⍺←⊢ ⋄ ⍺ ##.HashPassword ⍵}</code>
+</div>
+<code class="header" id="listing_24">#.HashPasswords.HashPasswords.API.Init_SHA256 &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  Init_SHA256←{⍺←⊢ ⋄ 1:shy←⍺ ##.Init_SHA256 ⍵}</code>
+</div>
+<code class="header" id="listing_25">#.HashPasswords.HashPasswords.API.VerifyPassword &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  VerifyPassword←{⍺ ##.VerifyPassword ⍵}</code>
 </div>
 <div id="footer">
 <hr>
