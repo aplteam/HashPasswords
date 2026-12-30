@@ -20,5 +20,5 @@
   source: "APLSource/HashPasswords",
   tags: "salting,hashing,password,cryptography",
   userCommandScript: "",
-  version: "2.1.0+16",
+  version: "2.1.0+18",
 }
